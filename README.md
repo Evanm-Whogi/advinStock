@@ -65,6 +65,20 @@ polling and drain pending work, with a 15-second shutdown deadline.
 
 Order links use each plan's billing product ID and affiliate ID `109`.
 
+## Honeypot
+
+Administrators run `/honeypot set channel:#channel` to turn a channel into a trap.
+The bot posts a warning embed there. Anyone who then sends a message in that channel
+is banned, and their messages from the last hour are deleted across the server.
+The server owner and members with Manage Server are exempt. If a ban fails, for
+example because the member's role is above the bot's, the message is deleted and
+the failure is logged. `/honeypot status` shows the channel and `/honeypot disable`
+turns the trap off and removes the warning. You can have one honeypot per server.
+The setting is saved to `honeypot.json` next to the snapshot.
+
+The bot needs Ban Members, plus View Channel, Send Messages, Embed Links and
+Manage Messages in the honeypot channel.
+
 ## Code organization
 
 `src/lib/stockData.ts` normalizes API data, validates saved snapshots, and compares
