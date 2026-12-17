@@ -2,7 +2,14 @@ import { EmbedBuilder, MessageFlags, type ButtonInteraction, type Client } from 
 import { readFile } from 'node:fs/promises';
 import { writeJsonAtomic } from './persistence';
 import { stockMapsEqual, type StockMap } from './stockData';
-import {buildStockSummaryPages, buildStockTrackerMessages, defaultStockPage, isStockNavigation, stockPageView, type StockSummaryPage} from './stockView';
+import {
+	buildStockSummaryPages,
+	buildStockTrackerMessages,
+	defaultStockPage,
+	isStockNavigation,
+	stockPageView,
+	type StockSummaryPage
+} from './stockView';
 import { stickyStatePath, defaultSnapshotPath } from './config';
 
 export * from './stockView';
@@ -162,10 +169,11 @@ export class StickyStockManager {
 			})));
 			for (const [index, { payload, signature }] of payloads.entries()) {
 				const id = this.messageIds[index];
-				const existing = id ? await channel.messages.fetch({ message: id, force: true }).catch((error) => {
-						if (!isUnknownMessage(error)) throw error;
-						return null;
-					})
+				const existing = id
+					? await channel.messages.fetch({ message: id, force: true }).catch((error) => {
+							if (!isUnknownMessage(error)) throw error;
+							return null;
+						})
 					: null;
 				const outgoing = () => ({
 					...payload,
@@ -193,7 +201,12 @@ export class StickyStockManager {
 		if (!isStockNavigation(interaction.customId)) return;
 		const privateView = interaction.message.flags.has(MessageFlags.Ephemeral);
 		const launcher = interaction.customId === 'stock:open';
-		if (!this.latest ||(!privateView && !launcher && (interaction.channelId !== this.channel || !this.messageIds.includes(interaction.message.id)))) {
+		if (
+			!this.latest ||
+			(!privateView &&
+				!launcher &&
+				(interaction.channelId !== this.channel || !this.messageIds.includes(interaction.message.id)))
+		) {
 			await interaction.reply({
 				content: 'This stock summary has moved. Use the latest summary in the channel.',
 				flags: MessageFlags.Ephemeral

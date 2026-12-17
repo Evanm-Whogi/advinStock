@@ -2,7 +2,15 @@ import axios from 'axios';
 import type { Client } from 'discord.js';
 
 import { stickyStockManager, type StickyStockManager } from './stickyStock';
-import {diffPlanStockMaps, extractPlanStockMap, readSnapshotFromDisk, stockMapsEqual, writeSnapshotToDisk, type StockChange, type StockMap} from './stockData';
+import {
+	diffPlanStockMaps,
+	extractPlanStockMap,
+	readSnapshotFromDisk,
+	stockMapsEqual,
+	writeSnapshotToDisk,
+	type StockChange,
+	type StockMap
+} from './stockData';
 import { buildStockChangeEmbeds } from './stockAlerts';
 import { DEFAULT_POLL_INTERVAL_MS, defaultSnapshotPath, stickyStatePath } from './config';
 
@@ -106,7 +114,10 @@ export function startStockMonitor(client: Client, options: StockMonitorOptions):
 
 	const poll = async () => {
 		await tick();
-		if (!stopped) timer = setTimeout(() => { activeTick = poll() }, intervalMs);
+		if (!stopped)
+			timer = setTimeout(() => {
+				activeTick = poll();
+			}, intervalMs);
 	};
 	activeTick = poll();
 

@@ -33,7 +33,7 @@ export class StockCommand extends Command {
 	public async messageRun(message: Message) {
 		const plans = await this.loadStockData();
 		await message.reply(
-			plans ? buildStockLauncher() : {content: 'Stock data is temporarily unavailable. Please try again shortly.'}
+			plans ? buildStockLauncher() : { content: 'Stock data is temporarily unavailable. Please try again shortly.' }
 		);
 	}
 
@@ -41,7 +41,7 @@ export class StockCommand extends Command {
 		await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 		const plans = await this.loadStockData();
 		await interaction.editReply(
-			plans ? this.manager.buildView() : { content: 'Stock data is temporarily unavailable. Please try again shortly.'}
+			plans ? this.manager.buildView() : { content: 'Stock data is temporarily unavailable. Please try again shortly.' }
 		);
 	}
 }

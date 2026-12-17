@@ -12,7 +12,10 @@ export type Config = Readonly<{
 	snapshotPath: string;
 }>;
 
-export function readConfig(env: NodeJS.ProcessEnv = process.env, warn: (message: string) => void = console.warn): Config {
+export function readConfig(
+	env: NodeJS.ProcessEnv = process.env,
+	warn: (message: string) => void = console.warn
+): Config {
 	const parsed = Number(env.STOCK_POLL_INTERVAL_MS);
 	const validInterval = Number.isSafeInteger(parsed) && parsed >= 10_000 && parsed <= 2_147_483_647;
 	if (env.STOCK_ALERT_CHANNEL_ID && env.STOCK_POLL_INTERVAL_MS && !validInterval) {

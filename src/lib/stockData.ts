@@ -67,7 +67,11 @@ function readSpecsFromPlanJson(plan: Record<string, unknown>) {
 
 export function extractPlanStockMap(data: unknown): StockMap {
 	const map = new Map<string, PlanStockEntry>();
-	const groups = Array.isArray(data) ? data : data && typeof data === 'object' ? (data as Record<string, unknown>).groups : undefined;
+	const groups = Array.isArray(data)
+		? data
+		: data && typeof data === 'object'
+			? (data as Record<string, unknown>).groups
+			: undefined;
 
 	if (!Array.isArray(groups)) {
 		throw new Error('[stock] Unexpected API response: expected { groups: [...] }. Keeping the previous snapshot.');
@@ -79,7 +83,8 @@ export function extractPlanStockMap(data: unknown): StockMap {
 		const categoryId = Number(cat.id);
 		const categoryName = String(cat.name ?? 'Unknown category');
 		const locations = cat.locations;
-		if (cat.id == null || !Number.isSafeInteger(categoryId) || categoryId <= 0 || !Array.isArray(locations)) throw new Error('[stock] Invalid group ID or locations in API response.');
+		if (cat.id == null || !Number.isSafeInteger(categoryId) || categoryId <= 0 || !Array.isArray(locations))
+			throw new Error('[stock] Invalid group ID or locations in API response.');
 
 		for (const rawLoc of locations) {
 			if (!rawLoc || typeof rawLoc !== 'object') throw new Error('[stock] Invalid location in API response.');
@@ -87,7 +92,8 @@ export function extractPlanStockMap(data: unknown): StockMap {
 			const locationId = Number(loc.id);
 			const locationName = String(loc.display_name ?? loc.name ?? 'Unknown location');
 			const plans = loc.plans;
-			if (loc.id == null || !Number.isSafeInteger(locationId) || locationId <= 0 || !Array.isArray(plans)) throw new Error('[stock] Invalid location ID or plans in API response.');
+			if (loc.id == null || !Number.isSafeInteger(locationId) || locationId <= 0 || !Array.isArray(plans))
+				throw new Error('[stock] Invalid location ID or plans in API response.');
 
 			for (const rawPlan of plans) {
 				if (!rawPlan || typeof rawPlan !== 'object') throw new Error('[stock] Invalid plan in API response.');

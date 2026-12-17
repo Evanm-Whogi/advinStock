@@ -137,7 +137,8 @@ export function buildStockPageButtons(page: number, pages: StockSummaryPage[]): 
 		);
 	}
 	const previous = page > 0 && (categories.length > 20 || pages[page - 1].categoryId === pages[page].categoryId);
-	const next = page + 1 < pages.length && (categories.length > 20 || pages[page + 1].categoryId === pages[page].categoryId);
+	const next =
+		page + 1 < pages.length && (categories.length > 20 || pages[page + 1].categoryId === pages[page].categoryId);
 	if (previous || next)
 		rows.push(
 			new ActionRowBuilder<ButtonBuilder>().addComponents(

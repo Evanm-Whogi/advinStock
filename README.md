@@ -68,7 +68,10 @@ Order links use each plan's billing product ID and affiliate ID `109`.
 ## Honeypot
 
 Administrators run `/honeypot set channel:#channel` to turn a channel into a trap.
-The bot posts a warning embed there. Anyone who then sends a message in that channel
+The bot renames the channel to a random, ordinary-looking name (for example
+`cozy-lounge`) so spam bots cannot spot and skip it by name, then posts a warning
+embed there. The channel gets a new random name every 8 hours; the time of the last
+rename is saved, so restarts do not reset the clock. Anyone who then sends a message in that channel
 is banned, and their messages from the last hour are deleted across the server.
 The server owner and members with Manage Server are exempt. If a ban fails, for
 example because the member's role is above the bot's, the message is deleted and
@@ -76,8 +79,8 @@ the failure is logged. `/honeypot status` shows the channel and `/honeypot disab
 turns the trap off and removes the warning. You can have one honeypot per server.
 The setting is saved to `honeypot.json` next to the snapshot.
 
-The bot needs Ban Members, plus View Channel, Send Messages, Embed Links and
-Manage Messages in the honeypot channel.
+The bot needs Ban Members, plus View Channel, Send Messages, Embed Links,
+Manage Messages and Manage Channels in the honeypot channel.
 
 ## Code organization
 

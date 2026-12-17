@@ -8,13 +8,14 @@ import {
 	type Guild,
 	type GuildTextBasedChannel
 } from 'discord.js';
-import { buildHoneypotWarning, honeypotStore, type HoneypotEntry } from '../lib/honeypot';
+import { buildHoneypotWarning, honeypotStore, randomHoneypotChannelName, type HoneypotEntry } from '../lib/honeypot';
 
 const REQUIRED_CHANNEL_PERMISSIONS = [
 	PermissionFlagsBits.ViewChannel,
 	PermissionFlagsBits.SendMessages,
 	PermissionFlagsBits.EmbedLinks,
-	PermissionFlagsBits.ManageMessages
+	PermissionFlagsBits.ManageMessages,
+	PermissionFlagsBits.ManageChannels
 ];
 
 export class HoneypotCommand extends Command {
@@ -93,15 +94,22 @@ export class HoneypotCommand extends Command {
 				const problem = this.checkPermissions(guild, channel);
 				if (problem) return problem;
 
+				const previousName = channel.name;
+				const taken = new Set(guild.channels.cache.map((c) => c.name));
+				await channel.setName(
+					randomHoneypotChannelName(taken),
+					`Honeypot set by ${interaction.user.tag}: randomized name`
+				);
+
 				const warning = await channel.send(buildHoneypotWarning());
-				await honeypotStore.set(guild.id, { channelId: channel.id, messageId: warning.id });
+				await honeypotStore.set(guild.id, { channelId: channel.id, messageId: warning.id, renamedAt: Date.now() });
 				if (current && current.messageId !== warning.id) await this.deleteWarning(guild, current);
 
 				this.container.logger.info(
-					`[honeypot] ${interaction.user.tag} set the honeypot to #${channel.name} in ${guild.name} (${guild.id}).`
+					`[honeypot] ${interaction.user.tag} set the honeypot to #${channel.name} (was #${previousName}) in ${guild.name} (${guild.id}).`
 				);
 				return (
-					`The honeypot is active in ${channel}. Anyone without Manage Server who posts there will be banned ` +
+					`The honeypot is active in ${channel} (renamed from #${previousName}). Anyone without Manage Server who posts there will be banned ` +
 					'and their messages from the last hour deleted.'
 				);
 			}
