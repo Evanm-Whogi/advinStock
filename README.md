@@ -28,7 +28,7 @@ volume when updating; it stores the baseline used to detect restocks.
 
 ## Local development
 
-Use Node.js 24.22.1 or a newer Node.js 24 release (matching `package.json` and Docker):
+Use Node.js 26.15.1 or a newer Node.js 26 release (matching `package.json` and Docker):
 
 ```sh
 npm ci
